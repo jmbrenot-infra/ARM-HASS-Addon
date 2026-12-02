@@ -21,6 +21,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check upstream image consistency
+        run: python3 tests/test_upstream_image.py
+
       - name: shellcheck
         run: |
           shellcheck -x arm/rootfs/arm_disc_watcher.sh arm/rootfs/docker_arm_wrapper_shim.sh \

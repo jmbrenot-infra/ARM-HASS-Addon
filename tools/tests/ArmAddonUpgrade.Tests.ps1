@@ -11,7 +11,7 @@ Describe 'Get-UpstreamLabels' {
     It 'reads both labels from arm/Dockerfile' {
         $labels = Get-UpstreamLabels -DockerfileText $dockerfile
         $labels.Addon | Should Be '0.2.8'
-        $labels.Arm | Should Be '2.20.5'
+        $labels.Arm | Should Be '2.25.0'
     }
     It 'throws when the labels are missing' {
         # Pester 3.4 under PowerShell 7 does not detect a bare "Should Throw": give the expected message.
@@ -32,7 +32,10 @@ Describe 'Set-DockerfileBase' {
 }
 
 Describe 'Test-OwnArmBase' {
-    It 'is false on the mliradelc base' { Test-OwnArmBase -DockerfileText $dockerfile | Should Be $false }
+    It 'is false on the mliradelc base' {
+        $upstream = Set-DockerfileBase -DockerfileText $dockerfile -FromImage 'ghcr.io/mliradelc/arm-hass-addon:0.2.8'
+        Test-OwnArmBase -DockerfileText $upstream | Should Be $false
+    }
     It 'is true on our own ARM base' {
         $own = Set-DockerfileBase -DockerfileText $dockerfile -FromImage 'ghcr.io/jmbrenot-infra/arm-hass-addon:arm-2.24.4' -Arm '2.24.4'
         Test-OwnArmBase -DockerfileText $own | Should Be $true

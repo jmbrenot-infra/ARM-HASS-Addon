@@ -1,10 +1,10 @@
 # Built locally by the Supervisor (no prebuilt image for this fork).
-# Base pinned to a validated upstream image; versions in the io.jmbrenot.upstream.* labels below.
-FROM ghcr.io/mliradelc/arm-hass-addon:0.2.8
+# Base pinned to the prepared ARM image; versions in the io.jmbrenot.upstream.* labels below.
+FROM ghcr.io/jmbrenot-infra/arm-hass-addon:arm-2.25.0
 
 # Upstream versions this image is based on (read by the upstream watch and tools/Update-ArmAddon.ps1).
 LABEL io.jmbrenot.upstream.addon="0.2.8" \
-      io.jmbrenot.upstream.arm="2.20.5"
+      io.jmbrenot.upstream.arm="2.25.0"
 
 # The MakeMKV baked into the upstream base image was "latest" when that image was last built
 # and has since hit its hard version-expiry (MakeMKV refuses to run at all past this point,

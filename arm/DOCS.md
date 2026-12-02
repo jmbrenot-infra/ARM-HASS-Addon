@@ -6,7 +6,7 @@ Automatically rip and transcode optical media (DVDs, Blu-rays, CDs) with Intel Q
 
 ## About
 
-This add-on wraps the `1337server/automatic-ripping-machine` Docker image and provides:
+This add-on wraps the `automaticrippingmachine/automatic-ripping-machine` Docker image and provides:
 
 - Automatic detection and ripping of optical media
 - Hardware-accelerated transcoding with Intel QSV
