@@ -1,6 +1,6 @@
 name: Build ARM base image
 
-# Builds our own base image from a pinned ARM release (1337server/automatic-ripping-machine:<version>)
+# Builds our own base image from a pinned ARM release (automaticrippingmachine/automatic-ripping-machine:<version>)
 # with the mliradelc recipe in .docker/Dockerfile. Started by tools/Update-ArmAddon.ps1 -Source Arm.
 on:
   workflow_dispatch:
@@ -26,8 +26,8 @@ jobs:
             echo "::error::arm_version must be N.N.N, got '$ARM_VERSION'"
             exit 1
           fi
-          if ! curl -fs -o /dev/null "https://hub.docker.com/v2/repositories/1337server/automatic-ripping-machine/tags/${ARM_VERSION}"; then
-            echo "::error::1337server/automatic-ripping-machine:${ARM_VERSION} is not on Docker Hub"
+          if ! curl -fs -o /dev/null "https://hub.docker.com/v2/repositories/automaticrippingmachine/automatic-ripping-machine/tags/${ARM_VERSION}"; then
+            echo "::error::automaticrippingmachine/automatic-ripping-machine:${ARM_VERSION} is not on Docker Hub"
             exit 1
           fi
 

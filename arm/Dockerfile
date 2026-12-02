@@ -1,10 +1,10 @@
 # Built locally by the Supervisor (no prebuilt image for this fork).
-# Base pinned to a validated upstream image; versions in the io.jmbrenot.upstream.* labels below.
-FROM ghcr.io/mliradelc/arm-hass-addon:0.2.8
+# Base pinned to the prepared ARM image; versions in the io.jmbrenot.upstream.* labels below.
+FROM ghcr.io/jmbrenot-infra/arm-hass-addon:arm-2.25.0
 
 # Upstream versions this image is based on (read by the upstream watch and tools/Update-ArmAddon.ps1).
 LABEL io.jmbrenot.upstream.addon="0.2.8" \
-      io.jmbrenot.upstream.arm="2.20.5"
+      io.jmbrenot.upstream.arm="2.25.0"
 
 # The MakeMKV baked into the upstream base image was "latest" when that image was last built
 # and has since hit its hard version-expiry (MakeMKV refuses to run at all past this point,
@@ -47,14 +47,16 @@ RUN mv /opt/arm/scripts/docker/docker_arm_wrapper.sh /opt/arm/scripts/docker/doc
 COPY rootfs/docker_arm_wrapper_shim.sh /opt/arm/scripts/docker/docker_arm_wrapper.sh
 RUN chmod +x /opt/arm/scripts/docker/docker_arm_wrapper.sh /opt/arm/scripts/docker/docker_arm_wrapper.orig.sh
 
-# Upstream crashes the whole rip job over a debug *log message*: put_track() does int(t_no)
-# just to zero-pad the track number for logging.debug(), with no fallback for a release whose
-# tracks are numbered non-numerically (e.g. "A1"/"B2" for a vinyl-only MusicBrainz match). The
-# grep before and after makes the build fail loudly if upstream ever changes this line, instead
-# of silently shipping the bug again. (jmbrenot-infra/ARM-HASS-Addon#9)
-RUN grep -q 'Track #{int(t_no):02}' /opt/arm/arm/ripper/utils.py \
-    && sed -i 's/Track #{int(t_no):02}/Track #{t_no}/' /opt/arm/arm/ripper/utils.py \
-    && grep -q 'Track #{t_no}' /opt/arm/arm/ripper/utils.py
+# Older ARM images cast MusicBrainz track labels such as "A1" to int in put_track().
+# Newer images already format them as strings. Keep the compatibility patch and
+# fail visibly if the logging code changes again.
+RUN file=/opt/arm/arm/ripper/utils.py; \
+    if grep -Fq 'Track #{int(t_no):02}' "$file"; then \
+        sed -i 's/Track #{int(t_no):02}/Track #{t_no}/' "$file" || exit 1; \
+    fi; \
+    if ! grep -Fq -e 'Track #{t_no}' -e 'Track #{str(t_no):>2}' "$file"; then \
+        echo 'Unrecognized ARM track logging format in utils.py' >&2; exit 1; \
+    fi
 
 # ARM writes its main log to /home/arm/logs/arm.log, which does not exist in this image (upstream
 # mounts /home/arm from the host). Point it to LOGPATH (/media/arm/logs, created by run.sh at start)

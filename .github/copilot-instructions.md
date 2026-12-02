@@ -1,7 +1,7 @@
 # ARM-HASS-Addon — AI Guide
 
 ## Big Picture
-- Home Assistant add-on wrapping the upstream `1337server/automatic-ripping-machine` image; repository provides add-on metadata plus overlay files under `arm/`.
+- Home Assistant add-on wrapping the upstream `automaticrippingmachine/automatic-ripping-machine` image; repository provides add-on metadata plus overlay files under `arm/`.
 - Deployment model: Pre-built multi-arch Docker images hosted on GitHub Container Registry (GHCR), pulled by Home Assistant instead of building locally.
 - Startup flow: `arm/rootfs/run.sh` copies default configs from `/defaults/` to `/etc/arm/config/`, creates media directories, then launches ARM web UI with `exec python3 /opt/arm/arm/runui.py`.
 - Configuration files: `arm/rootfs/defaults/arm.yaml`, `abcde.conf`, and `apprise.yaml` are copied to `/etc/arm/config/` on first run if not present.

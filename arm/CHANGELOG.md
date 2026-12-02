@@ -4,6 +4,8 @@ All notable changes to the ARM Home Assistant add-on are documented in this file
 
 ## [Unreleased]
 
+- **Changed**: Prepare ARM 2.25.0 on the official `automaticrippingmachine/automatic-ripping-machine` image. The GHCR base must be built and published before this add-on can be built. The prepared base supports amd64 only, so aarch64 is no longer advertised. (ARM-HASS-Addon#34)
+
 - **Changed**: `tools/Update-ArmAddon.ps1 -Phase Deploy` reads the target of the NAS maintenance scripts (host, account, SSH key, known_hosts file) from the local vault by key name (`ARM_NAS_SCRIPTS_*`, see `tools/nasplus-scripts/README.md`) instead of values written in the script; the step is skipped with a warning when they are not set.
 - **Fixed**: `tools/Update-ArmAddon.ps1 -Phase Deploy` no longer stops on the expected client timeout of the install call under PowerShell 7; it continues to wait for the installed version. (jmbrenot-infra/ARM-HASS-Addon#28)
 - **Added**: Workflow `Upstream watch` (every Monday): opens one issue (label `upstream`) per new mliradelc add-on tag or ARM release, and tells whether a Docker image exists for that ARM release. Reference versions are the `io.jmbrenot.upstream.addon` / `io.jmbrenot.upstream.arm` labels of `arm/Dockerfile`.

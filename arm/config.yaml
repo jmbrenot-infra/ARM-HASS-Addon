@@ -1,11 +1,10 @@
 name: ARM (jmbrenot-infra)
-version: "0.2.8-jmb.10"
+version: "0.2.8-jmb.11"
 slug: arm
 description: Automatic Ripping Machine
 link: https://github.com/jmbrenot-infra/ARM-HASS-Addon
 arch:
   - amd64
-  - aarch64
 startup: application
 boot: auto
 init: true

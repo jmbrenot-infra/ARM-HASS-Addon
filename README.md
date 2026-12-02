@@ -13,7 +13,7 @@ My attempt to get Automatic Ripping Machine running on Home Assistant with Intel
 
 ## Progress
 
-- The add-on installs the Docker image `1337server/automatic-ripping-machine` because it includes the `install-handbrake.sh` script that enables QSV support, so the first install takes a while (and plenty of CPU).
+- The add-on installs the Docker image `automaticrippingmachine/automatic-ripping-machine` because it includes the `install-handbrake.sh` script that enables QSV support, so the first install takes a while (and plenty of CPU).
 - The add-on uses persistent storage via Home Assistant's `addon_config` mapping, storing configuration at `/addon_configs/local_arm/` on the host and mounting it at `/config` in the container.
 - ARM configuration files (`arm.yaml`, `abcde.conf`, `apprise.yaml`) are stored persistently and survive container restarts.
 - Configuration files can be edited directly from Home Assistant using the File Editor add-on or via Samba/SSH.

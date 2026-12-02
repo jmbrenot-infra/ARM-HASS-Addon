@@ -9,7 +9,7 @@
 
 ADDON_REPO=mliradelc/ARM-HASS-Addon
 ARM_REPO=automatic-ripping-machine/automatic-ripping-machine
-HUB_IMAGE=1337server/automatic-ripping-machine
+HUB_IMAGE=automaticrippingmachine/automatic-ripping-machine
 WIKI_URL=https://github.com/jmbrenot-infra/Architecture-Generale/blob/main/wiki/13-musique-ripage-cd.md
 IMAGE_MARKER='<!-- upstream-watch:image-available -->'
 LABEL=upstream
